@@ -11,7 +11,7 @@ public class K8sStarterApplication {
 	
 	@GetMapping("/message")
 	public String message() {
-		return "K8s deployed succesfully";
+		return "K8s deployed succesfully..!!";
 	}
 
 	public static void main(String[] args) {
