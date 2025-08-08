@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8sstarter
+  labels:
+    app: k8sstarter
+    version: "1.0"
+spec:
+  selector:
+    matchLabels:
+      app: k8sstarter
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: k8sstarter
+        version: "1.0"
+    spec:
+      containers:
+      - name: k8sstarter
+        image: k8sstarter:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
